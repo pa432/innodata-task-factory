@@ -1,0 +1,6 @@
+{
+  "executed": true,
+  "caught": false,
+  "mutation": "src/click/core.py: negated condition `if self.multiple and isinstance(self.type, types.KeyValue):`",
+  "pytest_returncode": 0
+}

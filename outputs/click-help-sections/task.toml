@@ -1,0 +1,29 @@
+schema_version = "1.4"
+
+[task]
+name = "click-task-factory/click-help-sections"
+version = "1.0.0"
+description = "Allow assigning help_section on Command and Parameter so --help groups commands and options into named sections."
+keywords = ["python", "click", "cli", "feature-development", "help_formatting"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+category = "feature_development"
+feature_category = "help_formatting"
+difficulty = "medium"
+
+[verifier]
+environment_mode = "shared"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0
+workdir = "/app"

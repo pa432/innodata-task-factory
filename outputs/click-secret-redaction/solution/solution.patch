@@ -1,0 +1,181 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..caef786 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2324,6 +2324,7 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    redact: bool
+ 
+     def __init__(
+         self,
+@@ -2352,6 +2353,7 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        redact: bool = False,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2382,6 +2384,7 @@ class Parameter(ABC):
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        self.redact = bool(redact)
+ 
+         if help:
+             help = inspect.cleandoc(help)
+@@ -2426,7 +2429,7 @@ class Parameter(ABC):
+ 
+         .. versionadded:: 8.0
+         """
+-        return {
++        info_dict: dict[str, t.Any] = {
+             "name": self.name,
+             "param_type_name": self.param_type_name,
+             "opts": self.opts,
+@@ -2439,6 +2442,11 @@ class Parameter(ABC):
+             "envvar": self.envvar,
+             "help": self.help,
+         }
++        if self.redact:
++            info_dict["redact"] = True
++            if info_dict["default"] is not None:
++                info_dict["default"] = "***"
++        return info_dict
+ 
+     def __repr__(self) -> str:
+         return f"<{self.__class__.__name__} {self.name}>"
+@@ -2637,6 +2645,21 @@ class Parameter(ABC):
+ 
+         return False
+ 
++    @staticmethod
++    def _redact_value_in_message(message: str, value: t.Any) -> str:
++        if not message or value is None or value is UNSET:
++            return message
++        items = list(value) if isinstance(value, (list, tuple)) else [value]
++        if isinstance(value, (list, tuple)):
++            items.append(value)
++        for item in items:
++            if item is None or item is UNSET:
++                continue
++            for needle in (repr(item), str(item)):
++                if needle and needle != "***":
++                    message = message.replace(needle, "***")
++        return message
++
+     def process_value(self, ctx: Context, value: t.Any) -> t.Any:
+         """Process the value of this parameter:
+ 
+@@ -2655,47 +2678,54 @@ class Parameter(ABC):
+         # Subclasses can override the public `type_cast_value`, so the internal sentinel
+         # must not reach it. A missing value skips the call rather than passing `None`,
+         # which `value_is_missing` would not detect.
+-        if value is UNSET:
+-            if self.multiple or self.nargs == -1:
+-                value = ()
+-        else:
+-            value = self.type_cast_value(ctx, value)
+-
+-        if self.required and self.value_is_missing(value):
+-            raise MissingParameter(ctx=ctx, param=self)
+-
+-        if self.callback is not None:
+-            # Legacy case: UNSET is not exposed directly to the callback, but converted
+-            # to None.
++        raw_value = value
++        try:
+             if value is UNSET:
+-                value = None
++                if self.multiple or self.nargs == -1:
++                    value = ()
++            else:
++                value = self.type_cast_value(ctx, value)
+ 
+-            # Search for parameters with UNSET values in the context.
+-            unset_keys = {k: None for k, v in ctx.params.items() if v is UNSET}
+-            # No UNSET values, call the callback as usual.
+-            if not unset_keys:
+-                value = self.callback(ctx, self, value)
++            if self.required and self.value_is_missing(value):
++                raise MissingParameter(ctx=ctx, param=self)
+ 
+-            # Legacy case: provide a temporarily manipulated context to the callback to
+-            # hide UNSET values as None.
+-            else:
+-                # Add another layer to the context stack to clearly hint that the
+-                # context is temporarily modified.
+-                with ctx:
+-                    # Update the context parameters to replace UNSET with None.
+-                    ctx.params.update(unset_keys)
+-                    # Feed these fake context parameters to the callback.
++            if self.callback is not None:
++                # Legacy case: UNSET is not exposed directly to the callback, but converted
++                # to None.
++                if value is UNSET:
++                    value = None
++
++                # Search for parameters with UNSET values in the context.
++                unset_keys = {k: None for k, v in ctx.params.items() if v is UNSET}
++                # No UNSET values, call the callback as usual.
++                if not unset_keys:
+                     value = self.callback(ctx, self, value)
+-                    # Restore the UNSET values in the context parameters.
+-                    ctx.params.update(
+-                        {
+-                            k: UNSET
+-                            for k in unset_keys
+-                            # Only restore keys that are present and still None, in case
+-                            # the callback modified other parameters.
+-                            if k in ctx.params and ctx.params[k] is None
+-                        }
+-                    )
++
++                # Legacy case: provide a temporarily manipulated context to the callback to
++                # hide UNSET values as None.
++                else:
++                    # Add another layer to the context stack to clearly hint that the
++                    # context is temporarily modified.
++                    with ctx:
++                        # Update the context parameters to replace UNSET with None.
++                        ctx.params.update(unset_keys)
++                        # Feed these fake context parameters to the callback.
++                        value = self.callback(ctx, self, value)
++                        # Restore the UNSET values in the context parameters.
++                        ctx.params.update(
++                            {
++                                k: UNSET
++                                for k in unset_keys
++                                # Only restore keys that are present and still None, in case
++                                # the callback modified other parameters.
++                                if k in ctx.params and ctx.params[k] is None
++                            }
++                        )
++        except BadParameter as exc:
++            if self.redact and not isinstance(exc, MissingParameter):
++                for candidate_val in (raw_value, value):
++                    exc.message = self._redact_value_in_message(exc.message, candidate_val)
++            raise
+ 
+         return value
+ 
+@@ -3217,6 +3247,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.redact and info_dict["default"] is not None:
++            info_dict["default"] = "***"
+         return info_dict
+ 
+     def get_default(
+@@ -3486,7 +3518,7 @@ class Option(Parameter):
+                 default_string = str(default_value)
+ 
+             if default_string:
+-                extra["default"] = default_string
++                extra["default"] = "***" if self.redact else default_string
+ 
+         if (
+             isinstance(self.type, types._NumberRangeBase)

@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\validation\\click-group-command-aliases\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\outputs\\click-group-command-aliases"
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="0.315" timestamp="2026-12-06T13:45:19.553889+00:00" hostname="5777374bd709"><testcase classname="test_feature" name="test_redact_default_false_and_preserves_info_dict" time="0.001"><failure message="AttributeError: 'Option' object has no attribute 'redact'">/tests/test_feature.py:7: in test_redact_default_false_and_preserves_info_dict
+    assert opt.redact is False
+           ^^^^^^^^^^
+E   AttributeError: 'Option' object has no attribute 'redact'</failure></testcase><testcase classname="test_feature" name="test_redact_preserves_parsed_value_for_callback" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'redact'">/tests/test_feature.py:15: in test_redact_preserves_parsed_value_for_callback
+    @click.option("--token", redact=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'redact'</failure></testcase><testcase classname="test_feature" name="test_redact_masks_bad_parameter_type_error" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'redact'">/tests/test_feature.py:26: in test_redact_masks_bad_parameter_type_error
+    @click.option("--pin", type=int, redact=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'redact'</failure></testcase><testcase classname="test_feature" name="test_redact_masks_callback_bad_parameter_and_choice" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'redact'">/tests/test_feature.py:44: in test_redact_masks_callback_bad_parameter_and_choice
+    @click.option("--env", type=click.Choice(["dev", "prod"]), redact=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'redact'</failure></testcase><testcase classname="test_feature" name="test_redact_masks_help_default_and_info_dict" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'redact'">/tests/test_feature.py:62: in test_redact_masks_help_default_and_info_dict
+    @click.option("--secret", default="top-secret-default", show_default=True, redact=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'redact'</failure></testcase><testcase classname="test_feature" name="test_redact_argument_and_missing_parameter" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'redact'">/tests/test_feature.py:80: in test_redact_argument_and_missing_parameter
+    @click.argument("secret_arg", type=int, redact=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'redact'</failure></testcase></testsuite></testsuites>

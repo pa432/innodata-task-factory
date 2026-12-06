@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="8" time="0.700" timestamp="2026-12-06T13:43:10.087618+00:00" hostname="3d13590e22e0"><testcase classname="test_feature" name="test_mutually_exclusive_normalization_and_validation" time="0.001"><failure message="AttributeError: 'Option' object has no attribute 'mutually_exclusive'">/tests/test_feature.py:9: in test_mutually_exclusive_normalization_and_validation
+    assert opt_none.mutually_exclusive == ()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Option' object has no attribute 'mutually_exclusive'</failure></testcase><testcase classname="test_feature" name="test_mutually_exclusive_cli_basic" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'">/tests/test_feature.py:36: in test_mutually_exclusive_cli_basic
+    @click.option("--yaml", "as_yaml", is_flag=True, mutually_exclusive="format")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'</failure></testcase><testcase classname="test_feature" name="test_mutually_exclusive_three_options_and_multiple_groups" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'">/tests/test_feature.py:67: in test_mutually_exclusive_three_options_and_multiple_groups
+    @click.option("--d", is_flag=True, mutually_exclusive="g2")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'</failure></testcase><testcase classname="test_feature" name="test_mutually_exclusive_defaults_and_default_map_do_not_conflict" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'">/tests/test_feature.py:95: in test_mutually_exclusive_defaults_and_default_map_do_not_conflict
+    @click.option("-q", "--quiet", is_flag=True, default=False, mutually_exclusive="verbosity")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'</failure></testcase><testcase classname="test_feature" name="test_mutually_exclusive_envvar_and_prompt" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'">/tests/test_feature.py:114: in test_mutually_exclusive_envvar_and_prompt
+    @click.option("--user", envvar="APP_USER", mutually_exclusive="auth")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'</failure></testcase><testcase classname="test_feature" name="test_mutually_exclusive_groups_and_subcommands" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'">/tests/test_feature.py:160: in test_mutually_exclusive_groups_and_subcommands
+    @click.option("--quiet", is_flag=True, mutually_exclusive="out")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'</failure></testcase><testcase classname="test_feature" name="test_mutually_exclusive_help_and_resilient_parsing" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'">/tests/test_feature.py:189: in test_mutually_exclusive_help_and_resilient_parsing
+    @click.option("--yaml", is_flag=True, help="YAML output.", mutually_exclusive="format")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'</failure></testcase><testcase classname="test_feature" name="test_mutually_exclusive_info_dict_and_help_extra" time="0.001"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'">/tests/test_feature.py:211: in test_mutually_exclusive_info_dict_and_help_extra
+    opt_mutex = click.Option(["--json"], mutually_exclusive=["format", "output"])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'</failure></testcase></testsuite></testsuites>

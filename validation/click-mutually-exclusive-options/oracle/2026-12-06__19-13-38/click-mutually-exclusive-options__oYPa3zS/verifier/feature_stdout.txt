@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 8 items
+
+../tests/test_feature.py::test_mutually_exclusive_normalization_and_validation PASSED [ 12%]
+../tests/test_feature.py::test_mutually_exclusive_cli_basic PASSED       [ 25%]
+../tests/test_feature.py::test_mutually_exclusive_three_options_and_multiple_groups PASSED [ 37%]
+../tests/test_feature.py::test_mutually_exclusive_defaults_and_default_map_do_not_conflict PASSED [ 50%]
+../tests/test_feature.py::test_mutually_exclusive_envvar_and_prompt PASSED [ 62%]
+../tests/test_feature.py::test_mutually_exclusive_groups_and_subcommands PASSED [ 75%]
+../tests/test_feature.py::test_mutually_exclusive_help_and_resilient_parsing PASSED [ 87%]
+../tests/test_feature.py::test_mutually_exclusive_info_dict_and_help_extra PASSED [100%]
+
+------------- generated xml file: /logs/verifier/feature_junit.xml -------------
+============================== 8 passed in 0.25s ===============================
+

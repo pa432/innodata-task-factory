@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\validation\\click-mutually-exclusive-options\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\outputs\\click-mutually-exclusive-options"
+        }
+    ]
+}

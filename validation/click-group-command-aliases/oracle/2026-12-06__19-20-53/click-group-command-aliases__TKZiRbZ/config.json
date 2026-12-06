@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\outputs\\click-group-command-aliases"
+    },
+    "trial_name": "click-group-command-aliases__TKZiRbZ",
+    "trials_dir": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\validation\\click-group-command-aliases\\oracle\\2026-12-06__19-20-53",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "81de2808-a0f3-4641-8638-921894d33521"
+}

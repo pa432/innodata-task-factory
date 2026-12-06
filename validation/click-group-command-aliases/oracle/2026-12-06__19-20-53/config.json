@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__19-20-53",
+    "jobs_dir": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\validation\\click-group-command-aliases\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\outputs\\click-group-command-aliases"
+        }
+    ]
+}

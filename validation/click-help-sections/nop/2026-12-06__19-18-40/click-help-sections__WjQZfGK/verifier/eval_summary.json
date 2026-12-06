@@ -1,0 +1,17 @@
+{
+  "reward": 0.0,
+  "regression_returncode": 0,
+  "regression_total": 2459,
+  "regression_failures": 0,
+  "feature_returncode": 1,
+  "feature_passed": 0,
+  "feature_total": 6,
+  "feature_results": {
+    "test_feature::test_help_section_validation": "failed",
+    "test_feature::test_option_help_sections_ordering_and_hidden": "failed",
+    "test_feature::test_group_command_help_sections_and_hidden": "failed",
+    "test_feature::test_help_section_info_dict_compatibility": "failed",
+    "test_feature::test_help_section_preserves_execution": "failed",
+    "test_feature::test_help_section_argument_info_dict": "failed"
+  }
+}

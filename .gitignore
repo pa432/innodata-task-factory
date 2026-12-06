@@ -1,0 +1,8 @@
+﻿.venv/
+.click-venv/
+__pycache__/
+*.pyc
+.env
+*.env
+repos/
+validation/_scratch/

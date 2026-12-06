@@ -1,0 +1,10 @@
+[
+  "test_feature::test_mutually_exclusive_normalization_and_validation",
+  "test_feature::test_mutually_exclusive_cli_basic",
+  "test_feature::test_mutually_exclusive_three_options_and_multiple_groups",
+  "test_feature::test_mutually_exclusive_defaults_and_default_map_do_not_conflict",
+  "test_feature::test_mutually_exclusive_envvar_and_prompt",
+  "test_feature::test_mutually_exclusive_groups_and_subcommands",
+  "test_feature::test_mutually_exclusive_help_and_resilient_parsing",
+  "test_feature::test_mutually_exclusive_info_dict_and_help_extra"
+]

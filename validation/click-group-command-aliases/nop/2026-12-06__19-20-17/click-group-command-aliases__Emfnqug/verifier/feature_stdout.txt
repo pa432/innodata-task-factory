@@ -1,0 +1,76 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 6 items
+
+../tests/test_feature.py::test_group_aliases_dispatch_and_help FAILED    [ 16%]
+../tests/test_feature.py::test_group_aliases_add_command_and_nested_group FAILED [ 33%]
+../tests/test_feature.py::test_group_aliases_validation_and_collisions FAILED [ 50%]
+../tests/test_feature.py::test_group_aliases_suggestions_and_completion FAILED [ 66%]
+../tests/test_feature.py::test_group_aliases_info_dict_compatibility FAILED [ 83%]
+../tests/test_feature.py::test_group_aliases_subcommand_help_works FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_group_aliases_dispatch_and_help _____________________
+/tests/test_feature.py:12: in test_group_aliases_dispatch_and_help
+    @cli.command(aliases=["co", "chk"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_______________ test_group_aliases_add_command_and_nested_group ________________
+/tests/test_feature.py:42: in test_group_aliases_add_command_and_nested_group
+    @config.command(aliases=["ls"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_________________ test_group_aliases_validation_and_collisions _________________
+/tests/test_feature.py:64: in test_group_aliases_validation_and_collisions
+    cli.add_command(build, aliases="   ")
+E   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+________________ test_group_aliases_suggestions_and_completion _________________
+/tests/test_feature.py:92: in test_group_aliases_suggestions_and_completion
+    @cli.command(aliases=["checkout-branch"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+__________________ test_group_aliases_info_dict_compatibility __________________
+/tests/test_feature.py:112: in test_group_aliases_info_dict_compatibility
+    alias_grp.add_command(click.Command("run"), aliases=["r"])
+E   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+___________________ test_group_aliases_subcommand_help_works ___________________
+/tests/test_feature.py:123: in test_group_aliases_subcommand_help_works
+    @cli.command(aliases=["rm"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+------------- generated xml file: /logs/verifier/feature_junit.xml -------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_group_aliases_dispatch_and_help - TypeE...
+FAILED ../tests/test_feature.py::test_group_aliases_add_command_and_nested_group
+FAILED ../tests/test_feature.py::test_group_aliases_validation_and_collisions
+FAILED ../tests/test_feature.py::test_group_aliases_suggestions_and_completion
+FAILED ../tests/test_feature.py::test_group_aliases_info_dict_compatibility
+FAILED ../tests/test_feature.py::test_group_aliases_subcommand_help_works - T...
+============================== 6 failed in 0.23s ===============================
+

@@ -1,0 +1,8 @@
+[
+  "test_feature::test_help_section_validation",
+  "test_feature::test_option_help_sections_ordering_and_hidden",
+  "test_feature::test_group_command_help_sections_and_hidden",
+  "test_feature::test_help_section_info_dict_compatibility",
+  "test_feature::test_help_section_preserves_execution",
+  "test_feature::test_help_section_argument_info_dict"
+]

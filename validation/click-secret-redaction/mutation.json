@@ -1,0 +1,6 @@
+{
+  "executed": true,
+  "caught": true,
+  "mutation": "src/click/core.py: negated condition `if self.redact:`",
+  "pytest_returncode": 1
+}

@@ -1,0 +1,17 @@
+{
+  "reward": 0.0,
+  "regression_returncode": 0,
+  "regression_total": 2459,
+  "regression_failures": 0,
+  "feature_returncode": 1,
+  "feature_passed": 0,
+  "feature_total": 6,
+  "feature_results": {
+    "test_feature::test_keyvalue_init_validation_and_info_dict": "failed",
+    "test_feature::test_keyvalue_single_and_embedded_separator": "failed",
+    "test_feature::test_keyvalue_subtypes": "failed",
+    "test_feature::test_keyvalue_multiple_duplicate_error": "failed",
+    "test_feature::test_keyvalue_multiple_last_and_list": "failed",
+    "test_feature::test_keyvalue_tuple_and_help_metavar": "failed"
+  }
+}

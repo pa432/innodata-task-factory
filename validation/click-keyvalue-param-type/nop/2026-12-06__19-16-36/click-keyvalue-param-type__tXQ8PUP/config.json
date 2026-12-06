@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\outputs\\click-keyvalue-param-type"
+    },
+    "trial_name": "click-keyvalue-param-type__tXQ8PUP",
+    "trials_dir": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\validation\\click-keyvalue-param-type\\nop\\2026-12-06__19-16-36",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b92492d3-b487-40f2-b892-e4dd5fd3ede0"
+}

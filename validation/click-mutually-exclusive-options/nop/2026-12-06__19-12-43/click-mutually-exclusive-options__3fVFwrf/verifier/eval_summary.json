@@ -1,0 +1,19 @@
+{
+  "reward": 0.0,
+  "regression_returncode": 0,
+  "regression_total": 2459,
+  "regression_failures": 0,
+  "feature_returncode": 1,
+  "feature_passed": 0,
+  "feature_total": 8,
+  "feature_results": {
+    "test_feature::test_mutually_exclusive_normalization_and_validation": "failed",
+    "test_feature::test_mutually_exclusive_cli_basic": "failed",
+    "test_feature::test_mutually_exclusive_three_options_and_multiple_groups": "failed",
+    "test_feature::test_mutually_exclusive_defaults_and_default_map_do_not_conflict": "failed",
+    "test_feature::test_mutually_exclusive_envvar_and_prompt": "failed",
+    "test_feature::test_mutually_exclusive_groups_and_subcommands": "failed",
+    "test_feature::test_mutually_exclusive_help_and_resilient_parsing": "failed",
+    "test_feature::test_mutually_exclusive_info_dict_and_help_extra": "failed"
+  }
+}

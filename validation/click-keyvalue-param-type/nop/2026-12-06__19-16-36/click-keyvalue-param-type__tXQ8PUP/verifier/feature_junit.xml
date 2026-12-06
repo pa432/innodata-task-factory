@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="0.119" timestamp="2026-12-06T13:47:04.475723+00:00" hostname="75b640f0b9c3"><testcase classname="test_feature" name="test_keyvalue_init_validation_and_info_dict" time="0.001"><failure message="AttributeError: KeyValue">/tests/test_feature.py:10: in test_keyvalue_init_validation_and_info_dict
+    click.KeyValue(separator="")
+    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue</failure></testcase><testcase classname="test_feature" name="test_keyvalue_single_and_embedded_separator" time="0.001"><failure message="AttributeError: KeyValue">/tests/test_feature.py:25: in test_keyvalue_single_and_embedded_separator
+    @click.option("--set", "kv", type=click.KeyValue())
+                                      ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue</failure></testcase><testcase classname="test_feature" name="test_keyvalue_subtypes" time="0.000"><failure message="AttributeError: KeyValue">/tests/test_feature.py:40: in test_keyvalue_subtypes
+    @click.option("--port", type=click.KeyValue(key_type=click.Choice(["http", "https"]), value_type=int))
+                                 ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue</failure></testcase><testcase classname="test_feature" name="test_keyvalue_multiple_duplicate_error" time="0.000"><failure message="AttributeError: KeyValue">/tests/test_feature.py:54: in test_keyvalue_multiple_duplicate_error
+    @click.option("-D", "defines", multiple=True, type=click.KeyValue(on_duplicate="error"))
+                                                       ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue</failure></testcase><testcase classname="test_feature" name="test_keyvalue_multiple_last_and_list" time="0.001"><failure message="AttributeError: KeyValue">/tests/test_feature.py:74: in test_keyvalue_multiple_last_and_list
+    @click.option("--last", multiple=True, type=click.KeyValue(value_type=int, on_duplicate="last"))
+                                                ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue</failure></testcase><testcase classname="test_feature" name="test_keyvalue_tuple_and_help_metavar" time="0.001"><failure message="AttributeError: KeyValue">/tests/test_feature.py:87: in test_keyvalue_tuple_and_help_metavar
+    kv = click.KeyValue(separator=":")
+         ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: KeyValue</failure></testcase></testsuite></testsuites>

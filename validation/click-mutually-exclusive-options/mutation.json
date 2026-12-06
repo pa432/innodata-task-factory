@@ -1,0 +1,6 @@
+{
+  "executed": true,
+  "caught": true,
+  "mutation": "src/click/core.py: negated condition `if not ctx.resilient_parsing:`",
+  "pytest_returncode": 1
+}

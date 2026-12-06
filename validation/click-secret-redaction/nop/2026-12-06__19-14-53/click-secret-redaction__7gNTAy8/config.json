@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\outputs\\click-secret-redaction"
+    },
+    "trial_name": "click-secret-redaction__7gNTAy8",
+    "trials_dir": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\validation\\click-secret-redaction\\nop\\2026-12-06__19-14-53",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8438f74b-f3bf-46ce-b194-923d3592c89d"
+}

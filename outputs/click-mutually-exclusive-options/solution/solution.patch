@@ -1,0 +1,175 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..9ecbb54 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1374,6 +1374,9 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        if not ctx.resilient_parsing:
++            self._validate_mutually_exclusive(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -1397,6 +1400,48 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _validate_mutually_exclusive(self, ctx: Context) -> None:
++        """Validate that at most one option per mutual-exclusion group was provided."""
++        groups: dict[str, list[Option]] = {}
++        seen_names: dict[str, set[str]] = {}
++        active_sources = (
++            ParameterSource.COMMANDLINE,
++            ParameterSource.ENVIRONMENT,
++            ParameterSource.PROMPT,
++        )
++
++        for param in self.get_params(ctx):
++            if (
++                not isinstance(param, Option)
++                or not param.mutually_exclusive
++                or not param.name
++            ):
++                continue
++
++            if ctx.get_parameter_source(param.name) not in active_sources:
++                continue
++
++            for group_name in param.mutually_exclusive:
++                names = seen_names.setdefault(group_name, set())
++                if param.name in names:
++                    continue
++                names.add(param.name)
++                groups.setdefault(group_name, []).append(param)
++
++        for group_name, active_opts in groups.items():
++            if len(active_opts) > 1:
++                hints = [opt.get_error_hint(ctx) for opt in active_opts]
++                if len(hints) == 2:
++                    opts_display = f"{hints[0]} and {hints[1]}"
++                else:
++                    opts_display = f"{', '.join(hints[:-1])}, and {hints[-1]}"
++                raise UsageError(
++                    _(
++                        "Options {opts} are mutually exclusive (group {group!r})."
++                    ).format(opts=opts_display, group=group_name),
++                    ctx=ctx,
++                )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2932,6 +2977,9 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param mutually_exclusive: A mutual-exclusion group name or sequence of group
++        names this option belongs to. At most one option in a given group may
++        be explicitly provided per invocation.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
+     .. versionchanged:: 8.4.0
+@@ -2979,6 +3027,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    mutually_exclusive: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3048,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        mutually_exclusive: cabc.Sequence[str] | str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,10 +3103,44 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.mutually_exclusive = self._normalize_mutually_exclusive(
++            mutually_exclusive
++        )
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 
++    @staticmethod
++    def _normalize_mutually_exclusive(
++        value: cabc.Sequence[str] | str | None,
++    ) -> tuple[str, ...]:
++        if value is None:
++            return ()
++        if isinstance(value, str):
++            items: list[str] = [value]
++        elif isinstance(value, abc.Sequence) and not isinstance(
++            value, (bytes, bytearray)
++        ):
++            items = list(value)
++        else:
++            raise TypeError(
++                "'mutually_exclusive' must be a string or a sequence of strings."
++            )
++
++        normalized: list[str] = []
++        seen: set[str] = set()
++        for item in items:
++            if not isinstance(item, str):
++                raise TypeError("Mutually exclusive group names must be strings.")
++            stripped = item.strip()
++            if not stripped:
++                raise ValueError("Mutually exclusive group names must be non-empty.")
++            if stripped not in seen:
++                seen.add(stripped)
++                normalized.append(stripped)
++
++        return tuple(normalized)
++
+     @property
+     def is_bool_flag(self) -> bool:
+         """``True`` when this option is a flag with a boolean type.
+@@ -3217,6 +3301,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.mutually_exclusive:
++            info_dict["mutually_exclusive"] = list(self.mutually_exclusive)
+         return info_dict
+ 
+     def get_default(
+@@ -3413,6 +3499,12 @@ class Option(Parameter):
+             extra_items.append(extra["range"])
+         if "required" in extra:
+             extra_items.append(_(extra["required"]))
++        if "mutually_exclusive" in extra:
++            extra_items.append(
++                _("mutually exclusive: {groups}").format(
++                    groups=", ".join(extra["mutually_exclusive"])
++                )
++            )
+ 
+         if extra_items:
+             extra_str = "; ".join(extra_items)
+@@ -3501,6 +3593,9 @@ class Option(Parameter):
+         if self.required:
+             extra["required"] = "required"
+ 
++        if self.mutually_exclusive:
++            extra["mutually_exclusive"] = self.mutually_exclusive
++
+         return extra
+ 
+     def prompt_for_value(self, ctx: Context) -> t.Any:
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..48afd66 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1435,3 +1435,4 @@ class OptionHelpExtra(t.TypedDict, total=False):
+     default: str
+     range: str
+     required: str
++    mutually_exclusive: tuple[str, ...]

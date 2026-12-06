@@ -1,0 +1,74 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 6 items
+
+../tests/test_feature.py::test_help_section_validation FAILED            [ 16%]
+../tests/test_feature.py::test_option_help_sections_ordering_and_hidden FAILED [ 33%]
+../tests/test_feature.py::test_group_command_help_sections_and_hidden FAILED [ 50%]
+../tests/test_feature.py::test_help_section_info_dict_compatibility FAILED [ 66%]
+../tests/test_feature.py::test_help_section_preserves_execution FAILED   [ 83%]
+../tests/test_feature.py::test_help_section_argument_info_dict FAILED    [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_help_section_validation _________________________
+/tests/test_feature.py:9: in test_help_section_validation
+    assert cmd.help_section is None
+           ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'help_section'. Did you mean: '_help_option'?
+________________ test_option_help_sections_ordering_and_hidden _________________
+/tests/test_feature.py:26: in test_option_help_sections_ordering_and_hidden
+    @click.option("--secret", hidden=True, help="Hidden.", help_section="Secret Options")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+_________________ test_group_command_help_sections_and_hidden __________________
+/tests/test_feature.py:46: in test_group_command_help_sections_and_hidden
+    @cli.command(help_section="Core Commands")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'help_section'
+__________________ test_help_section_info_dict_compatibility ___________________
+/tests/test_feature.py:79: in test_help_section_info_dict_compatibility
+    sec_opt = click.Option(["--fmt"], help_section="Output")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+____________________ test_help_section_preserves_execution _____________________
+/tests/test_feature.py:92: in test_help_section_preserves_execution
+    @click.option("--name", default="world", help_section="Inputs")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+_____________________ test_help_section_argument_info_dict _____________________
+/tests/test_feature.py:102: in test_help_section_argument_info_dict
+    arg = click.Argument(["target"], help_section="Positional")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+------------- generated xml file: /logs/verifier/feature_junit.xml -------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_help_section_validation - AttributeErro...
+FAILED ../tests/test_feature.py::test_option_help_sections_ordering_and_hidden
+FAILED ../tests/test_feature.py::test_group_command_help_sections_and_hidden
+FAILED ../tests/test_feature.py::test_help_section_info_dict_compatibility - ...
+FAILED ../tests/test_feature.py::test_help_section_preserves_execution - Type...
+FAILED ../tests/test_feature.py::test_help_section_argument_info_dict - TypeE...
+============================== 6 failed in 0.81s ===============================
+

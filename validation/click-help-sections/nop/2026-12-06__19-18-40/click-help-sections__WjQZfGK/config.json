@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\outputs\\click-help-sections"
+    },
+    "trial_name": "click-help-sections__WjQZfGK",
+    "trials_dir": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\validation\\click-help-sections\\nop\\2026-12-06__19-18-40",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "92fd6b5d-ae8a-4f34-a392-36508e0daffc"
+}

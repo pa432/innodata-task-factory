@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\outputs\\click-help-sections"
+    },
+    "trial_name": "click-help-sections__cstkeyv",
+    "trials_dir": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\validation\\click-help-sections\\oracle\\2026-12-06__19-19-24",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "08b92f56-cf6a-48a8-9cd4-48bb4a8e6085"
+}

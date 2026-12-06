@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-06__19-14-53",
+    "jobs_dir": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\validation\\click-secret-redaction\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\outputs\\click-secret-redaction"
+        }
+    ]
+}

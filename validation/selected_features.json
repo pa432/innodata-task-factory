@@ -1,0 +1,164 @@
+[
+  {
+    "slug": "click-mutually-exclusive-options",
+    "title": "Mutually Exclusive Option Groups",
+    "category": "option_validation",
+    "summary": "Declare mutually_exclusive groups on click.Option and enforce at most one provided option per group during Command.parse_args.",
+    "target_modules": [
+      "src/click/core.py",
+      "src/click/types.py"
+    ],
+    "proposed_symbols": [
+      "mutually_exclusive"
+    ],
+    "api_surface": [
+      "Option(..., mutually_exclusive: Sequence[str] | str | None = None)"
+    ],
+    "behavior_rules": [
+      "Accept None, str, or Sequence[str] (normalized to tuple[str, ...]) on Option.",
+      "Count only COMMANDLINE, ENVIRONMENT, or PROMPT ParameterSource values as provided.",
+      "Raise UsageError naming conflicting options and group name when >= 2 options in a group are supplied.",
+      "Include mutually_exclusive metadata in get_help_extra/get_help_record/to_info_dict only when non-empty."
+    ],
+    "edge_cases": [
+      "Empty/non-str group names raise ValueError/TypeError; resilient_parsing and --help bypass conflict; parent Group vs subcommand groups stay isolated."
+    ],
+    "upstream_check": {
+      "passed": true,
+      "reason": "No proposed symbols or matching features found in base_commit or origin/main.",
+      "matched_symbols": [],
+      "matched_commits": []
+    },
+    "diversity_score": 1.4
+  },
+  {
+    "slug": "click-secret-redaction",
+    "title": "Redacted Secret Parameter Masking",
+    "category": "security_redaction",
+    "summary": "Add redact=True on Parameter/Option to mask sensitive values in BadParameter errors, show_default help, and to_info_dict.",
+    "target_modules": [
+      "src/click/core.py",
+      "src/click/exceptions.py"
+    ],
+    "proposed_symbols": [
+      "redact"
+    ],
+    "api_surface": [
+      "Option(..., redact: bool = False)"
+    ],
+    "behavior_rules": [
+      "Mask parameter values as '***' in BadParameter messages, show_default, and to_info_dict when redact=True."
+    ],
+    "edge_cases": [
+      "Does not alter actual parsed value passed to callback; leaves non-redacted options unchanged."
+    ],
+    "upstream_check": {
+      "passed": true,
+      "reason": "No proposed symbols or matching features found in base_commit or origin/main.",
+      "matched_symbols": [],
+      "matched_commits": []
+    },
+    "diversity_score": 1.7837
+  },
+  {
+    "slug": "click-keyvalue-param-type",
+    "title": "Structured KeyValue ParamType",
+    "category": "param_types",
+    "summary": "Add a click.KeyValue ParamType for parsing KEY=VALUE pairs with configurable separator, sub-types, and duplicate-key policy.",
+    "target_modules": [
+      "src/click/types.py",
+      "src/click/__init__.py",
+      "src/click/core.py"
+    ],
+    "proposed_symbols": [
+      "KeyValue",
+      "KeyValueParamType"
+    ],
+    "api_surface": [
+      "click.KeyValue(separator='=', key_type=None, value_type=None, on_duplicate='error')"
+    ],
+    "behavior_rules": [
+      "Parse 'KEY=VALUE' strings into (key, value) tuples (or merged dict when multiple=True / convert_many) using configurable separator.",
+      "Validate keys and values via optional key_type and value_type ParamTypes.",
+      "Raise BadParameter when separator is missing or key is empty.",
+      "Support shell completion and ParamType.to_info_dict() metadata."
+    ],
+    "edge_cases": [
+      "Values containing '=' (split once), duplicate keys under multiple=True ('error', 'last', 'list'), invalid on_duplicate value."
+    ],
+    "upstream_check": {
+      "passed": true,
+      "reason": "No proposed symbols or matching features found in base_commit or origin/main.",
+      "matched_symbols": [],
+      "matched_commits": []
+    },
+    "diversity_score": 1.7696
+  },
+  {
+    "slug": "click-help-sections",
+    "title": "Categorized Help Sections for Commands and Options",
+    "category": "help_formatting",
+    "summary": "Allow assigning help_section on Command and Parameter so --help groups commands and options into named sections.",
+    "target_modules": [
+      "src/click/core.py",
+      "src/click/formatting.py"
+    ],
+    "proposed_symbols": [
+      "help_section"
+    ],
+    "api_surface": [
+      "Command(..., help_section: str | None = None)",
+      "Parameter(..., help_section: str | None = None)"
+    ],
+    "behavior_rules": [
+      "Group subcommands with help_section into named formatter sections in first-seen order in Group.format_commands.",
+      "Group options with help_section into named formatter sections in Command.format_options.",
+      "Keep uncategorized items under standard 'Commands' and 'Options' sections.",
+      "Omit sections whose items are all hidden=True."
+    ],
+    "edge_cases": [
+      "Whitespace-only help_section validation, preserving default output unchanged when help_section is None, Command.to_info_dict compatibility."
+    ],
+    "upstream_check": {
+      "passed": true,
+      "reason": "No proposed symbols or matching features found in base_commit or origin/main.",
+      "matched_symbols": [],
+      "matched_commits": []
+    },
+    "diversity_score": 1.6895
+  },
+  {
+    "slug": "click-group-command-aliases",
+    "title": "Group Subcommand Aliases",
+    "category": "group_routing",
+    "summary": "Register one or more command aliases on click.Group via add_command(..., aliases=...) and @group.command(aliases=...).",
+    "target_modules": [
+      "src/click/core.py",
+      "src/click/shell_completion.py"
+    ],
+    "proposed_symbols": [
+      "aliases",
+      "resolve_alias"
+    ],
+    "api_surface": [
+      "Group.add_command(cmd, name=None, aliases=None)",
+      "@group.command(aliases=[...])"
+    ],
+    "behavior_rules": [
+      "Resolve registered aliases to their canonical Command in Group.get_command and Group.resolve_command.",
+      "Reject duplicate or colliding command/alias registrations with ValueError.",
+      "Display aliases alongside primary command names in Group.format_commands help output.",
+      "Include close-matching aliases in NoSuchCommand suggestions and optional completion metadata."
+    ],
+    "edge_cases": [
+      "Single str vs sequence of str; whitespace/empty alias rejection; Group.to_info_dict preserves compatibility when no aliases are registered."
+    ],
+    "upstream_check": {
+      "passed": true,
+      "reason": "No proposed symbols or matching features found in base_commit or origin/main.",
+      "matched_symbols": [],
+      "matched_commits": []
+    },
+    "diversity_score": 1.6714
+  }
+]

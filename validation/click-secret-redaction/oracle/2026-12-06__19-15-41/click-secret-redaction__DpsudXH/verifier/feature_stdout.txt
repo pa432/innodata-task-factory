@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 6 items
+
+../tests/test_feature.py::test_redact_default_false_and_preserves_info_dict PASSED [ 16%]
+../tests/test_feature.py::test_redact_preserves_parsed_value_for_callback PASSED [ 33%]
+../tests/test_feature.py::test_redact_masks_bad_parameter_type_error PASSED [ 50%]
+../tests/test_feature.py::test_redact_masks_callback_bad_parameter_and_choice PASSED [ 66%]
+../tests/test_feature.py::test_redact_masks_help_default_and_info_dict PASSED [ 83%]
+../tests/test_feature.py::test_redact_argument_and_missing_parameter PASSED [100%]
+
+------------- generated xml file: /logs/verifier/feature_junit.xml -------------
+============================== 6 passed in 0.05s ===============================
+

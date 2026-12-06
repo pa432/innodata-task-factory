@@ -1,0 +1,8 @@
+[
+  "test_feature::test_redact_default_false_and_preserves_info_dict",
+  "test_feature::test_redact_preserves_parsed_value_for_callback",
+  "test_feature::test_redact_masks_bad_parameter_type_error",
+  "test_feature::test_redact_masks_callback_bad_parameter_and_choice",
+  "test_feature::test_redact_masks_help_default_and_info_dict",
+  "test_feature::test_redact_argument_and_missing_parameter"
+]

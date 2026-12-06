@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\outputs\\click-secret-redaction"
+    },
+    "trial_name": "click-secret-redaction__DpsudXH",
+    "trials_dir": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\validation\\click-secret-redaction\\oracle\\2026-12-06__19-15-41",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6ccb0a39-1d87-4175-b4c2-d487d20289ab"
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\outputs\\click-group-command-aliases"
+    },
+    "trial_name": "click-group-command-aliases__Emfnqug",
+    "trials_dir": "C:\\Users\\Lenovo\\Downloads\\innodata-task-factory\\validation\\click-group-command-aliases\\nop\\2026-12-06__19-20-17",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "18a1e913-fcbd-44bb-8068-72c5cc947d2f"
+}

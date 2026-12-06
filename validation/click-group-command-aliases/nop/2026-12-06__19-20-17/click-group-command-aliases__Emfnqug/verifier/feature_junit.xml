@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="0.233" timestamp="2026-12-06T13:50:36.264858+00:00" hostname="3c2c8b0e26b6"><testcase classname="test_feature" name="test_group_aliases_dispatch_and_help" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'aliases'">/tests/test_feature.py:12: in test_group_aliases_dispatch_and_help
+    @cli.command(aliases=["co", "chk"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'</failure></testcase><testcase classname="test_feature" name="test_group_aliases_add_command_and_nested_group" time="0.000"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'aliases'">/tests/test_feature.py:42: in test_group_aliases_add_command_and_nested_group
+    @config.command(aliases=["ls"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'</failure></testcase><testcase classname="test_feature" name="test_group_aliases_validation_and_collisions" time="0.000"><failure message="TypeError: Group.add_command() got an unexpected keyword argument 'aliases'">/tests/test_feature.py:64: in test_group_aliases_validation_and_collisions
+    cli.add_command(build, aliases="   ")
+E   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'</failure></testcase><testcase classname="test_feature" name="test_group_aliases_suggestions_and_completion" time="0.000"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'aliases'">/tests/test_feature.py:92: in test_group_aliases_suggestions_and_completion
+    @cli.command(aliases=["checkout-branch"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'</failure></testcase><testcase classname="test_feature" name="test_group_aliases_info_dict_compatibility" time="0.001"><failure message="TypeError: Group.add_command() got an unexpected keyword argument 'aliases'">/tests/test_feature.py:112: in test_group_aliases_info_dict_compatibility
+    alias_grp.add_command(click.Command("run"), aliases=["r"])
+E   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'</failure></testcase><testcase classname="test_feature" name="test_group_aliases_subcommand_help_works" time="0.000"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'aliases'">/tests/test_feature.py:123: in test_group_aliases_subcommand_help_works
+    @cli.command(aliases=["rm"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'</failure></testcase></testsuite></testsuites>

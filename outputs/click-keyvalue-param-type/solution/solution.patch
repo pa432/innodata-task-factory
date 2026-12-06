@@ -1,0 +1,150 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..702da98 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import KeyValue as KeyValue
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8ce3f16 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2568,6 +2568,8 @@ class Parameter(ABC):
+         :attr:`type`, :attr:`multiple`, and :attr:`nargs`.
+         """
+         if value is None:
++            if self.multiple and isinstance(self.type, types.KeyValue):
++                return {}
+             if self.multiple or self.nargs == -1:
+                 return ()
+             else:
+@@ -2615,7 +2617,10 @@ class Parameter(ABC):
+                 return tuple(self.type(x, self, ctx) for x in value)
+ 
+         if self.multiple:
+-            return tuple(convert(x) for x in check_iter(value))
++            converted = tuple(convert(x) for x in check_iter(value))
++            if isinstance(self.type, types.KeyValue):
++                return self.type.merge_items(converted, param=self, ctx=ctx)
++            return converted
+ 
+         return convert(value)
+ 
+@@ -2656,7 +2661,9 @@ class Parameter(ABC):
+         # must not reach it. A missing value skips the call rather than passing `None`,
+         # which `value_is_missing` would not detect.
+         if value is UNSET:
+-            if self.multiple or self.nargs == -1:
++            if self.multiple and isinstance(self.type, types.KeyValue):
++                value = {}
++            elif self.multiple or self.nargs == -1:
+                 value = ()
+         else:
+             value = self.type_cast_value(ctx, value)
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..9a407e4 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1430,6 +1430,97 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
+ 
++class KeyValue(ParamType[tuple[t.Any, t.Any]]):
++    """Parse ``KEY=VALUE`` pairs with configurable separator, sub-types, and
++    duplicate-key handling when used with ``multiple=True``.
++    """
++
++    name = "key_value"
++
++    def __init__(
++        self,
++        separator: str = "=",
++        key_type: ParamType[t.Any] | t.Any | None = None,
++        value_type: ParamType[t.Any] | t.Any | None = None,
++        on_duplicate: t.Literal["error", "last", "list"] = "error",
++    ) -> None:
++        if not isinstance(separator, str) or not separator:
++            raise ValueError("'separator' must be a non-empty string.")
++        if on_duplicate not in ("error", "last", "list"):
++            raise ValueError("'on_duplicate' must be 'error', 'last', or 'list'.")
++        self.separator = separator
++        self.key_type = convert_type(key_type)
++        self.value_type = convert_type(value_type)
++        self.on_duplicate = on_duplicate
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict.update(
++            separator=self.separator,
++            on_duplicate=self.on_duplicate,
++            key_type=self.key_type.to_info_dict(),
++            value_type=self.value_type.to_info_dict(),
++        )
++        return info_dict
++
++    def get_metavar(self, param: Parameter, ctx: Context | None = None) -> str:
++        return f"KEY{self.separator}VALUE"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> tuple[t.Any, t.Any]:
++        if isinstance(value, tuple) and len(value) == 2:
++            raw_key, raw_val = value
++        elif isinstance(value, str):
++            if self.separator not in value:
++                self.fail(
++                    _(
++                        "{value!r} is not a valid key-value pair (expected {sep!r})."
++                    ).format(value=value, sep=self.separator),
++                    param,
++                    ctx,
++                )
++            raw_key, raw_val = value.split(self.separator, 1)
++            if not raw_key:
++                self.fail(
++                    _("Key in {value!r} must not be empty.").format(value=value),
++                    param,
++                    ctx,
++                )
++        else:
++            self.fail(
++                _("{value!r} is not a valid key-value pair.").format(value=value),
++                param,
++                ctx,
++            )
++
++        converted_key = self.key_type(raw_key, param=param, ctx=ctx)
++        converted_val = self.value_type(raw_val, param=param, ctx=ctx)
++        return (converted_key, converted_val)
++
++    def merge_items(
++        self,
++        items: cabc.Iterable[tuple[t.Any, t.Any]],
++        param: Parameter | None = None,
++        ctx: Context | None = None,
++    ) -> dict[t.Any, t.Any]:
++        merged: dict[t.Any, t.Any] = {}
++        for key, val in items:
++            if self.on_duplicate == "error":
++                if key in merged:
++                    self.fail(
++                        _("Duplicate key {key!r}.").format(key=key),
++                        param,
++                        ctx,
++                    )
++                merged[key] = val
++            elif self.on_duplicate == "last":
++                merged[key] = val
++            else:
++                merged.setdefault(key, []).append(val)
++        return merged
++
++
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]
+     default: str

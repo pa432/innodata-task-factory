@@ -1,0 +1,73 @@
+{
+  "repo": "pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "total_tasks": 5,
+  "all_passed": true,
+  "tasks": [
+    {
+      "task": "click-mutually-exclusive-options",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "nop_regression_failures": 0,
+      "oracle_regression_failures": 0,
+      "feature_total": 8,
+      "feature_passed": 8,
+      "retries": 0,
+      "manual_fixes": "Phase 2: added less symlink + python:3.12.16 in Dockerfile",
+      "mutation_caught": true,
+      "mutation_detail": "src/click/core.py: negated condition `if not ctx.resilient_parsing:`"
+    },
+    {
+      "task": "click-secret-redaction",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "nop_regression_failures": 0,
+      "oracle_regression_failures": 0,
+      "feature_total": 6,
+      "feature_passed": 6,
+      "retries": 0,
+      "manual_fixes": "None (generated & verified via factory pipeline)",
+      "mutation_caught": true,
+      "mutation_detail": "src/click/core.py: negated condition `if self.redact:`"
+    },
+    {
+      "task": "click-keyvalue-param-type",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "nop_regression_failures": 0,
+      "oracle_regression_failures": 0,
+      "feature_total": 6,
+      "feature_passed": 6,
+      "retries": 0,
+      "manual_fixes": "None (generated & verified via factory pipeline)",
+      "mutation_caught": false,
+      "mutation_detail": "src/click/core.py: negated condition `if self.multiple and isinstance(self.type, types.KeyValue):`"
+    },
+    {
+      "task": "click-help-sections",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "nop_regression_failures": 0,
+      "oracle_regression_failures": 0,
+      "feature_total": 6,
+      "feature_passed": 6,
+      "retries": 0,
+      "manual_fixes": "None (generated & verified via factory pipeline)",
+      "mutation_caught": true,
+      "mutation_detail": "src/click/core.py: negated condition `if help_section is None:`"
+    },
+    {
+      "task": "click-group-command-aliases",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "nop_regression_failures": 0,
+      "oracle_regression_failures": 0,
+      "feature_total": 6,
+      "feature_passed": 6,
+      "retries": 0,
+      "manual_fixes": "None (generated & verified via factory pipeline)",
+      "mutation_caught": true,
+      "mutation_detail": "src/click/core.py: negated condition `if self._aliases_by_command:`"
+    }
+  ]
+}

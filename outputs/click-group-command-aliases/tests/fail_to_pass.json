@@ -1,0 +1,8 @@
+[
+  "test_feature::test_group_aliases_dispatch_and_help",
+  "test_feature::test_group_aliases_add_command_and_nested_group",
+  "test_feature::test_group_aliases_validation_and_collisions",
+  "test_feature::test_group_aliases_suggestions_and_completion",
+  "test_feature::test_group_aliases_info_dict_compatibility",
+  "test_feature::test_group_aliases_subcommand_help_works"
+]

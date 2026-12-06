@@ -1,0 +1,8 @@
+[
+  "test_feature::test_keyvalue_init_validation_and_info_dict",
+  "test_feature::test_keyvalue_single_and_embedded_separator",
+  "test_feature::test_keyvalue_subtypes",
+  "test_feature::test_keyvalue_multiple_duplicate_error",
+  "test_feature::test_keyvalue_multiple_last_and_list",
+  "test_feature::test_keyvalue_tuple_and_help_metavar"
+]

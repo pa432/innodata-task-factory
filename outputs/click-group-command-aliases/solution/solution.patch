@@ -1,0 +1,157 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..95c3fa0 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1749,6 +1749,8 @@ class Group(Command):
+ 
+         #: The registered subcommands by their exported names.
+         self.commands = commands
++        self._command_aliases: dict[str, str] = {}
++        self._aliases_by_command: dict[str, tuple[str, ...]] = {}
+ 
+         if no_args_is_help is None:
+             no_args_is_help = not invoke_without_command
+@@ -1798,17 +1800,77 @@ class Group(Command):
+                 commands[name] = command.to_info_dict(sub_ctx)
+ 
+         info_dict.update(commands=commands, chain=self.chain)
++        if self._aliases_by_command:
++            info_dict["aliases"] = {
++                k: list(v) for k, v in self._aliases_by_command.items()
++            }
+         return info_dict
+ 
+-    def add_command(self, cmd: Command, name: str | None = None) -> None:
++    @staticmethod
++    def _normalize_aliases(
++        aliases: cabc.Sequence[str] | str | None,
++    ) -> tuple[str, ...]:
++        if aliases is None:
++            return ()
++        if isinstance(aliases, str):
++            items: list[str] = [aliases]
++        elif isinstance(aliases, abc.Sequence) and not isinstance(
++            aliases, (bytes, bytearray)
++        ):
++            items = list(aliases)
++        else:
++            raise TypeError("'aliases' must be a string or a sequence of strings.")
++        normalized: list[str] = []
++        seen: set[str] = set()
++        for item in items:
++            if not isinstance(item, str):
++                raise TypeError("Command aliases must be strings.")
++            stripped = item.strip()
++            if not stripped:
++                raise ValueError("Command aliases must not be empty.")
++            if stripped not in seen:
++                seen.add(stripped)
++                normalized.append(stripped)
++        return tuple(normalized)
++
++    def add_command(
++        self,
++        cmd: Command,
++        name: str | None = None,
++        aliases: cabc.Sequence[str] | str | None = None,
++    ) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.
+         """
+         name = name or cmd.name
+         if name is None:
+             raise TypeError("Command has no name.")
++        if name in self._command_aliases:
++            raise ValueError(
++                f"Command name {name!r} collides with an existing alias."
++            )
++
++        norm_aliases = self._normalize_aliases(aliases)
++        for alias in norm_aliases:
++            if alias == name:
++                raise ValueError(
++                    f"Alias {alias!r} cannot be the same as command name."
++                )
++            if alias in self.commands:
++                raise ValueError(
++                    f"Alias {alias!r} collides with an existing command."
++                )
++            if alias in self._command_aliases:
++                raise ValueError(
++                    f"Alias {alias!r} is already registered."
++                )
++
+         _check_nested_chain(self, name, cmd, register=True)
+         self.commands[name] = cmd
++        if norm_aliases:
++            self._aliases_by_command[name] = norm_aliases
++            for alias in norm_aliases:
++                self._command_aliases[alias] = name
+ 
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+@@ -1849,9 +1911,11 @@ class Group(Command):
+         if self.command_class and kwargs.get("cls") is None:
+             kwargs["cls"] = self.command_class
+ 
++        aliases = kwargs.pop("aliases", None)
++
+         def decorator(f: t.Callable[..., t.Any]) -> Command:
+             cmd: Command = command(*args, **kwargs)(f)
+-            self.add_command(cmd)
++            self.add_command(cmd, aliases=aliases)
+             return cmd
+ 
+         if func is not None:
+@@ -1960,7 +2024,13 @@ class Group(Command):
+         """Given a context and a command name, this returns a :class:`Command`
+         object if it exists or returns ``None``.
+         """
+-        return self.commands.get(cmd_name)
++        cmd = self.commands.get(cmd_name)
++        if cmd is not None:
++            return cmd
++        canonical = self._command_aliases.get(cmd_name)
++        if canonical is not None:
++            return self.commands.get(canonical)
++        return None
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""
+@@ -1988,7 +2058,11 @@ class Group(Command):
+             if cmd.hidden:
+                 continue
+ 
+-            commands.append((subcommand, cmd))
++            aliases = self._aliases_by_command.get(subcommand, ())
++            display = (
++                f"{subcommand} ({', '.join(aliases)})" if aliases else subcommand
++            )
++            commands.append((display, cmd))
+ 
+         # allow for 3 times the default spacing
+         if len(commands):
+@@ -2108,7 +2182,8 @@ class Group(Command):
+         if cmd is None and not ctx.resilient_parsing:
+             if _split_opt(cmd_name)[0]:
+                 self.parse_args(ctx, args)
+-            raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)
++            possibilities = [*self.commands, *self._command_aliases]
++            raise NoSuchCommand(cmd_name, possibilities=possibilities, ctx=ctx)
+         return cmd_name if cmd else None, cmd, args[1:]
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+@@ -2127,6 +2202,13 @@ class Group(Command):
+             CompletionItem(name, help=command.get_short_help_str())
+             for name, command in _complete_visible_commands(ctx, incomplete)
+         ]
++        for alias, canonical in self._command_aliases.items():
++            if alias.startswith(incomplete):
++                cmd = self.commands.get(canonical)
++                if cmd is not None and not cmd.hidden:
++                    results.append(
++                        CompletionItem(alias, help=cmd.get_short_help_str())
++                    )
+         results.extend(super().shell_complete(ctx, incomplete))
+         return results
+ 

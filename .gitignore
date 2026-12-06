@@ -6,3 +6,8 @@ __pycache__/
 *.env
 repos/
 validation/_scratch/
+test_run/
+test_outputs/
+test_validation/
+full_outputs/
+full_validation/

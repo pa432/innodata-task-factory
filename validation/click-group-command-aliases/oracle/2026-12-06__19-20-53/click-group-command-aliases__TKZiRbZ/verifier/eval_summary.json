@@ -1,0 +1,17 @@
+{
+  "reward": 1.0,
+  "regression_returncode": 0,
+  "regression_total": 2459,
+  "regression_failures": 0,
+  "feature_returncode": 0,
+  "feature_passed": 6,
+  "feature_total": 6,
+  "feature_results": {
+    "test_feature::test_group_aliases_dispatch_and_help": "passed",
+    "test_feature::test_group_aliases_add_command_and_nested_group": "passed",
+    "test_feature::test_group_aliases_validation_and_collisions": "passed",
+    "test_feature::test_group_aliases_suggestions_and_completion": "passed",
+    "test_feature::test_group_aliases_info_dict_compatibility": "passed",
+    "test_feature::test_group_aliases_subcommand_help_works": "passed"
+  }
+}
